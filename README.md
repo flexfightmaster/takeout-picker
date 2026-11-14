@@ -13,6 +13,7 @@ put it on the home screen.
 ```bash
 npm install
 npm run dev
+npm test
 ```
 
 Pushing to `main` deploys to GitHub Pages automatically.

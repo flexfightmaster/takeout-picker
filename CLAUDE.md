@@ -18,6 +18,7 @@ npm run dev        # dev server on http://localhost:5173/takeout-picker/
 npm run build      # tsc -b, then vite build to dist/
 npm run preview    # serve dist/ to test the built PWA and service worker
 npm run lint       # oxlint
+npm test           # vitest: roll, filter and night-key logic (src/roll.test.ts)
 npm run icons      # regenerate public/icon-*.png from scripts/make-icons.mjs
 ```
 
@@ -42,7 +43,18 @@ install and offline behaviour.
 - State is `localStorage` only. No backend, no router, no state library until the
   wiki's decisions page says otherwise.
 
+## Code map
+
+- `src/cuisines.ts`: `Cuisine` type, the 20 default faces with heavy/spicy/cheap
+  tags, Uber Eats URL builder.
+- `src/roll.ts`: pure logic (filters, `weightOf`, `pickWeighted`, `nightKey`).
+  Phase 2 ratings and recency go into `weightOf`. Tests live beside it.
+- `src/storage.ts`: `localStorage` load/save (`tp.cuisines.v1`, `tp.tonight.v1`),
+  the two people, and the per-night state that resets at 5am.
+- `src/App.tsx` (roll screen), `src/Die.tsx` (SVG d20), `src/Editor.tsx` (faces).
+
 ## Phase status
 
-Phase 0 (scaffold, install, deploy) is what exists. Phase 1 is the roll itself; see
-the wiki overview for the phase table.
+Phase 1 (roll, filters, one veto each, Uber Eats hand-off, editable faces) is
+built. Phase 2 (ratings, history, recency weighting) is next; see the wiki
+overview for the phase table.
