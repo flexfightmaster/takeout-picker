@@ -1,0 +1,48 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Takeout Picker: a PWA for two people who can't decide what to order from Uber Eats.
+Rolls a weighted d20 of cuisines, one veto each, then hands off to Uber Eats.
+
+The design, decisions and status live in the xOS wiki, not here:
+`..\wiki\projects\takeout-picker\takeout-picker-overview.md` and
+`takeout-picker-decisions.md`. Read those first. The parent `..\CLAUDE.md` holds
+the hub-wide conventions, including that every design change and learning gets
+written back to the wiki.
+
+## Commands
+
+```bash
+npm run dev        # dev server on http://localhost:5173/takeout-picker/
+npm run build      # tsc -b, then vite build to dist/
+npm run preview    # serve dist/ to test the built PWA and service worker
+npm run lint       # oxlint
+npm run icons      # regenerate public/icon-*.png from scripts/make-icons.mjs
+```
+
+The dev server does not register the service worker; use `npm run preview` to test
+install and offline behaviour.
+
+## How it is built
+
+- Vite 8, React 19, TypeScript. `vite-plugin-pwa` generates the manifest and
+  service worker (`registerType: 'autoUpdate'`, so an open app picks up a new
+  deploy on next load).
+- `base` is `/takeout-picker/` because the app is served at
+  https://flexfightmaster.github.io/takeout-picker/. Any absolute URL in
+  `index.html` or `public/` must carry that prefix.
+- Deploy is `.github/workflows/deploy.yml`: every push to `main` builds and
+  publishes `dist/` to GitHub Pages. There is no staging; `main` is live.
+- `__BUILD_TIME__` is injected by `vite.config.ts` and shown in the UI so the
+  phones can confirm which build they have.
+- Icons are generated PNGs (no image library; the script writes PNG bytes directly).
+  Edit `scripts/make-icons.mjs` and `public/favicon.svg` together to keep them
+  matching.
+- State is `localStorage` only. No backend, no router, no state library until the
+  wiki's decisions page says otherwise.
+
+## Phase status
+
+Phase 0 (scaffold, install, deploy) is what exists. Phase 1 is the roll itself; see
+the wiki overview for the phase table.
