@@ -11,6 +11,13 @@ The design, decisions and status live in the xOS wiki, not here:
 the hub-wide conventions, including that every design change and learning gets
 written back to the wiki.
 
+When this repo is checked out on its own (a cloud session or a Claude Project),
+there is no `..\` folder. The same wiki and parent `CLAUDE.md` are in the private
+GitHub repo `flexfightmaster/xos-wiki`, at the same paths without the `..\`
+prefix. Read them from there. If that repo is not reachable, say so instead of
+guessing, and do not copy wiki content into this repo. Wiki updates are made in
+`xos-wiki`, not here.
+
 ## Commands
 
 ```bash
