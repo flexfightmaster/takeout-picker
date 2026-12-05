@@ -18,6 +18,12 @@ prefix. Read them from there. If that repo is not reachable, say so instead of
 guessing, and do not copy wiki content into this repo. Wiki updates are made in
 `xos-wiki`, not here.
 
+The wiki is the only place for facts, decisions and learnings. In a Claude
+Project, never store them in the Project's instructions or memory. If you cannot
+push to `xos-wiki`, end the PR description or final report with a
+`## For the wiki` section listing them, so a local session can file them. Full
+rules: "Claude Projects: one place for facts" in the parent `CLAUDE.md`.
+
 ## Commands
 
 ```bash
